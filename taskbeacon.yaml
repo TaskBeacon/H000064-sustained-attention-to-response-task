@@ -1,0 +1,12 @@
+id: H000064
+slug: sustained-attention-to-response-task
+title: Sustained Attention to Response Task
+acquisition: behavior
+variant: html
+cognitive_domain: [attention, sustained-attention, response-inhibition]
+maturity: draft
+version: {release_tag: v0.1.0}
+contracts: {taps: v0.2.0}
+runtime: {profile: web}
+evidence: [https://doi.org/10.1016/S0028-3932(97)00015-8]
+maintainer: [TaskBeacon]
