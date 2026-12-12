@@ -13,6 +13,9 @@ function waitTrial(bank: StimBank, id: string, stimId: string, index: number, dy
 }
 function planTrial(settings: SettingsView, bank: StimBank, plan: TrialPlan, blockId: string): CompiledTrial {
   const trial = new TrialBuilder({ trial_id: next_trial_id(), block_id: blockId, trial_index: plan.trial_index_in_block, condition: plan.condition });
+  trial.setTrialState("subject_id", settings.subject_id);
+  trial.setTrialState("run_mode", settings.preview_mode === "demo" ? "demo" : "human");
+  trial.setTrialState("plan_seed", Number(settings.plan_seed));
   runTrial(trial, plan, { settings, stimBank: bank }); return trial.build();
 }
 function buildTrials(settings: SettingsView, bank: StimBank): CompiledTrial[] {

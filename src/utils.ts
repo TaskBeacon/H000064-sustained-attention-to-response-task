@@ -55,7 +55,7 @@ export function summarizeTrials(rows: ReducedTrialRow[]) {
   const scored = rows.filter((row) => row.is_practice === false && (row.condition === "go" || row.condition === "no_go"));
   const go = scored.filter((row) => row.condition === "go");
   const noGo = scored.filter((row) => row.condition === "no_go");
-  const rts = go.filter((row) => row.correct === true).map((row) => Number(row.response_rt)).filter(Number.isFinite);
+  const rts = go.filter((row) => row.correct === true).filter((row) => row.response_rt != null && row.response_rt !== "").map((row) => Number(row.response_rt)).filter(Number.isFinite);
   return {
     trials: scored.length,
     go_hit_rate: go.length ? go.filter((row) => row.correct === true).length / go.length : 0,

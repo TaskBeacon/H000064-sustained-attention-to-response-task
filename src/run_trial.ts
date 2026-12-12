@@ -5,7 +5,7 @@ type SettingsView = TaskSettings & Record<string, unknown>;
 function num(settings: SettingsView, key: string, fallback: number): number { const value = Number(settings[key]); return Number.isFinite(value) ? value : fallback; }
 function triggerMap(settings: SettingsView): Record<string, number> { const c = settings.triggers as Record<string, unknown> | undefined; const map = c?.map; return (map && typeof map === "object" ? map : c ?? {}) as Record<string, number>; }
 function response(snapshot: TrialSnapshot, label: string): string | null { const value = snapshot.units[label]?.response; return typeof value === "string" && value ? value : null; }
-function rt(snapshot: TrialSnapshot, label: string): number | null { const value = Number(snapshot.units[label]?.rt); return Number.isFinite(value) ? value : null; }
+function rt(snapshot: TrialSnapshot, label: string): number | null { const raw = snapshot.units[label]?.rt; if (raw == null || raw === "") return null; const value = Number(raw); return Number.isFinite(value) ? value : null; }
 function context(unit: StimUnit, trial: TrialBuilder, plan: TrialPlan, phase: string, deadline: number, keys: string[], stimId: string): void {
   set_trial_context(unit, { trial_id: trial.trial_id, phase, deadline_s: deadline, valid_keys: keys,
     block_id: trial.block_id, condition_id: plan.condition_id,
